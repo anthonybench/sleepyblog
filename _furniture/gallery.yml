@@ -88,14 +88,6 @@ photos:
     width: 2560
     height: 1920
     category: tables-and-seating
-  - url: https://media.sleepyblog.org/90IJgIKC.jpg
-    width: 2560
-    height: 1920
-    category: tables-and-seating
-  - url: https://media.sleepyblog.org/BHaMYCbs.jpg
-    width: 1920
-    height: 2560
-    category: tables-and-seating
   - url: https://media.sleepyblog.org/an6ERm7j.jpg
     width: 1920
     height: 2560
@@ -123,10 +115,6 @@ photos:
     height: 1920
     category: tables-and-seating
   - url: https://media.sleepyblog.org/WIom4IVl.jpg
-    width: 1920
-    height: 2560
-    category: tables-and-seating
-  - url: https://media.sleepyblog.org/Z2VSJtQ3.jpg
     width: 1920
     height: 2560
     category: tables-and-seating
@@ -158,40 +146,22 @@ photos:
     width: 1920
     height: 2560
     category: tables-and-seating
-  - url: https://media.sleepyblog.org/eOJA3Z6T.jpg
-    width: 1920
-    height: 2560
-    category: tables-and-seating
   - url: https://media.sleepyblog.org/Vo3AqlCj.jpg
     width: 1707
     height: 2560
     category: shelving
     caption: "niche dowel shelving"
-  - url: https://media.sleepyblog.org/94vuaiuV.jpg
-    width: 1707
-    height: 2560
-    category: shelving
-    caption: "ugly as sin, but used only pine scrap"
   - url: https://media.sleepyblog.org/NVTfXROy.jpg
     width: 1707
     height: 2560
     category: shelving
     caption: "ugly as sin, but made only with pine scraps"
-  - url: https://media.sleepyblog.org/f3lYdeaz.jpg
-    width: 1707
-    height: 2560
-    category: shelving
-    caption: "ugly as sin, but used only pine scrap"
   - url: https://media.sleepyblog.org/NOJv8lcJ.jpg
     width: 1920
     height: 2560
     category: shelving
     caption: "broke boy furniture, but i could try the concept of graduating curves for visual exposure"
   - url: https://media.sleepyblog.org/Ykqdzjqk.jpg
-    width: 1707
-    height: 2560
-    category: shelving
-  - url: https://media.sleepyblog.org/Pd9xH0L5.jpg
     width: 1707
     height: 2560
     category: shelving
@@ -298,10 +268,6 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-  - url: https://media.sleepyblog.org/GKQ70ykG.jpg
-    width: 1920
-    height: 2560
-    category: shelving
   - url: https://media.sleepyblog.org/uEDa6rOo.jpg
     width: 1920
     height: 2560
@@ -318,11 +284,6 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-    caption: "this was for a stand for a projector in an apartment i was living in, very satisfying looking but honestly very impractical"
-  - url: https://media.sleepyblog.org/HGpMTp0f.jpg
-    width: 1920
-    height: 2560
-    category: shelving
   - url: https://media.sleepyblog.org/6QosJr9h.jpg
     width: 1920
     height: 2560
@@ -331,6 +292,8 @@ photos:
     width: 1920
     height: 2560
     category: shelving
+    caption: "this was for a stand for a projector in an apartment i was living in, very satisfying looking but honestly very impractical"
+    featured: true
   - url: https://media.sleepyblog.org/cXouIOrY.jpg
     width: 1920
     height: 2560
@@ -348,15 +311,11 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-    caption: "western cedar live edge for a closet"
-  - url: https://media.sleepyblog.org/iSW4D7cc.jpg
-    width: 1920
-    height: 2560
-    category: shelving
   - url: https://media.sleepyblog.org/gLfmdpNE.jpg
     width: 2560
     height: 1920
     category: shelving
+    caption: "western cedar live edge for a closet"
   - url: https://media.sleepyblog.org/dsgIl1w5.jpg
     width: 1920
     height: 2560
@@ -378,6 +337,7 @@ photos:
     width: 1920
     height: 2560
     category: cabinetry
+    caption: "a large nightstand with space to fit a specific electric \"fireplace\", this traveled with me for several apartments, as annoying as it was to move i loved this thing"
     featured: true
   - url: https://media.sleepyblog.org/AzX93pWj.jpg
     width: 1920
@@ -395,12 +355,11 @@ photos:
     width: 2560
     height: 1920
     category: cabinetry
-    caption: "a large nightstand with space to fit a specific electric \"fireplace\", this traveled with me for several apartments, as annoying as it was to move i loved this thing"
   - url: https://media.sleepyblog.org/TxlGRuIp.jpg
     width: 1696
     height: 2560
     category: cabinetry
-    caption: "another attempt at cabin rustic"
+    caption: "attempt at cabin rustic with pine"
   - url: https://media.sleepyblog.org/78WI5ugV.jpg
     width: 1707
     height: 2560
@@ -429,10 +388,6 @@ photos:
     height: 1920
     category: cabinetry
     caption: "before finishing"
-  - url: https://media.sleepyblog.org/fgAROdc0.jpg
-    width: 2560
-    height: 1920
-    category: cabinetry
   - url: https://media.sleepyblog.org/Jp5lYghO.jpg
     width: 2560
     height: 1920
@@ -473,7 +428,8 @@ photos:
     width: 2560
     height: 1920
     category: cabinetry
-    caption: "some were left unfinished, can't remember why now"
+    caption: "full kitchen build, some were left unfinished, can't remember why now"
+    featured: true
   - url: https://media.sleepyblog.org/CteMDbYa.jpg
     width: 1920
     height: 2560
@@ -490,6 +446,8 @@ photos:
     width: 1920
     height: 2560
     category: cabinetry
+    caption: "small knotty pine unit"
+    featured: true
   - url: https://media.sleepyblog.org/oGAxHCah.jpg
     width: 2560
     height: 1707
@@ -505,6 +463,7 @@ photos:
     height: 2560
     category: trim
     caption: "found this antler on a hike, i used a projector to trace the shield outline to trace with a jigsaw"
+    featured: true
   - url: https://media.sleepyblog.org/h1J1LvXI.jpg
     width: 1920
     height: 2560
@@ -526,6 +485,8 @@ photos:
     width: 2560
     height: 1920
     category: trim
+    caption: "a puzzle series with a framed backer for a friend"
+    featured: true
   - url: https://media.sleepyblog.org/Lpl3ZB0a.jpg
     width: 2560
     height: 1920
@@ -725,10 +686,6 @@ photos:
     category: not-furniture
     caption: "made a beefy box-jointed case (pretty heavy honestly) and a giant jenga set as a commission"
     featured: true
-  - url: https://media.sleepyblog.org/jVV7fjpf.jpg
-    width: 2560
-    height: 1920
-    category: not-furniture
   - url: https://media.sleepyblog.org/8bNIT39I.jpg
     width: 1920
     height: 2560
@@ -775,8 +732,6 @@ photos:
     width: 1920
     height: 2560
     category: not-furniture
-    caption: "my un-inspirational medal rack for hanging running medals"
-    featured: true
   - url: https://media.sleepyblog.org/ZuhiCObl.jpg
     width: 1920
     height: 2560
@@ -792,10 +747,6 @@ photos:
     height: 2560
     category: not-furniture
     caption: "dowl-jointed beams and shelf brackets, all made of scrap plywood, made to fit a balcony just right"
-  - url: https://media.sleepyblog.org/3vkfxQgK.jpg
-    width: 1920
-    height: 2560
-    category: not-furniture
   - url: https://media.sleepyblog.org/xve5xtqS.jpg
     width: 2560
     height: 1920
