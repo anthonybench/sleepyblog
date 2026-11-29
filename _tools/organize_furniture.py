@@ -196,7 +196,7 @@ PAGE = r"""<!doctype html>
     <a id="preview" target="_blank" rel="noopener">its tab on the preview ↗</a>
   </div>
   <div>
-    <label>Category <span class="hint">(Alt+1–6)</span></label>
+    <label>Category <span class="hint">(Alt+number)</span></label>
     <div class="cats" id="cats"></div>
   </div>
   <div>
