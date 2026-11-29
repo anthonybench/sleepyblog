@@ -8,8 +8,13 @@ photos keep their order). The photos themselves on R2 are never touched: a remov
 photo's files stay there, and its URL is printed in the terminal in case you want to
 delete them in the Cloudflare dashboard.
 
+Reorder mode shows one category at a time laid out like the page (featured photos in a
+stack, the rest in the same columns), and you drag photos, or select one and use the
+arrow keys, to change their order. Each move is saved right away.
+
 Each photo has a link to its tab on the Vercel preview, so you can check how it looks
-once you've pushed. Your place is kept in the page URL (#12), so reloading is safe.
+once you've pushed. Your place is kept in the page URL (#12, or #reorder:shelving), so
+reloading is safe.
 
 Usage:
     ./_tools/organize_furniture.py            # opens http://localhost:8766
@@ -116,7 +121,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self) -> None:
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
-        actions = {"/api/save": self.save, "/api/remove": self.remove, "/api/restore": self.restore}
+        actions = {
+            "/api/save": self.save,
+            "/api/remove": self.remove,
+            "/api/restore": self.restore,
+            "/api/reorder": self.reorder,
+        }
         if self.path not in actions:
             self.send_json({"error": "not found"}, 404)
             return
@@ -164,6 +174,18 @@ class Handler(BaseHTTPRequestHandler):
         photos.insert(min(int(body.get("index", len(photos))), len(photos)), entry)
         if self.write_and_reply(photos):
             print(f"Restored {photo['url']}", flush=True)
+
+    def reorder(self, body: dict) -> None:
+        """Put one category's photos in the given order (a list of all of their URLs)."""
+        category, urls = body.get("category"), body.get("urls") or []
+        photos = read_photos()
+        group = {p["url"]: p for p in photos if p["category"] == category}
+        if category not in FURNITURE_CATEGORIES or sorted(urls) != sorted(group):
+            # the file changed under the page (another tab, or a hand edit)
+            self.send_json({"error": "gallery.yml changed since this page loaded. Reload."}, 409)
+            return
+        others = [p for p in photos if p["category"] != category]
+        self.write_and_reply(others + [group[url] for url in urls])
 
     def save(self, body: dict) -> None:
         """Update one photo's category, caption, and featured flag."""
@@ -229,12 +251,45 @@ PAGE = r"""<!doctype html>
   .status { font-size:13px; min-height:1em; }
   .status.error { color:var(--danger); } .status.ok { color:var(--ok); } .status.dirty { color:var(--accent); }
   .hint { color:var(--dim); font-size:12px; }
+  /* reorder mode: one category, laid out like /furniture (same width, so the same columns) */
+  nav .mode { font-weight:600; }
+  nav .sep { width:1px; background:var(--line); margin:0 6px; }
+  #reorder { display:none; grid-column:1 / -1; overflow:auto; padding:20px 16px 60px; }
+  body.reordering #stage, body.reordering aside { display:none; }
+  body.reordering #reorder { display:block; }
+  .rwrap { max-width:980px; margin:0 auto; }
+  .rwrap h2 { font-size:14px; color:var(--dim); font-weight:500; margin:22px 0 10px; }
+  .rhead { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .rhead .status { flex:1; }
+  .rfeatured { display:flex; flex-direction:column; gap:10px; }
+  .rfeatured .tile img { width:100%; height:220px; object-fit:cover; }
+  .rmasonry { columns:3 240px; column-gap:1rem; }
+  .rmasonry .tile { margin:0 0 1rem; break-inside:avoid; }
+  .rmasonry .tile img { width:100%; height:auto; }
+  .tile { position:relative; border-radius:8px; overflow:hidden; cursor:grab; background:var(--panel);
+          outline:2px solid transparent; outline-offset:2px; }
+  .tile img { display:block; pointer-events:none; }
+  .tile.selected { outline-color:var(--accent); }
+  .tile.dragging { opacity:.35; }
+  .tile .num { position:absolute; top:6px; left:6px; background:#16181ccc; border-radius:4px; padding:1px 7px;
+               font-size:12px; font-weight:600; }
+  .tile .cap { position:absolute; left:0; right:0; bottom:0; padding:4px 8px; font-size:12px;
+               background:linear-gradient(transparent, #000c); color:#eee; white-space:nowrap;
+               overflow:hidden; text-overflow:ellipsis; }
   @media (max-width:800px) { body { grid-template-columns:1fr; grid-template-rows:auto 50vh auto; height:auto; }
                              aside { border-left:none; border-top:1px solid var(--line); } }
 </style>
 </head>
 <body>
-<nav id="jump"></nav>
+<nav><button class="mode" id="modeEdit">Edit one by one</button><button class="mode" id="modeReorder">Reorder</button>
+  <span class="sep"></span><span id="jump" style="display:contents"></span></nav>
+<section id="reorder"><div class="rwrap">
+  <div class="rhead"><b id="rtitle"></b><span class="status" id="rstatus"></span>
+    <a id="rpreview" target="_blank" rel="noopener" style="color:var(--accent);font-size:13px">this tab on the preview ↗</a></div>
+  <div class="hint" style="margin-top:6px">Drag photos to reorder, or click one and use ←/→ (↑/↓) to move it, Home/End for first/last.
+    Double-click to edit it. Each move saves right away. Featured photos stay above the rest; change that in edit mode.</div>
+  <div id="rbody"></div>
+</div></section>
 <main id="stage"></main>
 <aside>
   <div class="meta">
@@ -272,6 +327,7 @@ function form() {
            caption: $("caption").value.trim(), featured: $("featured").checked };
 }
 function isDirty() {
+  if (mode !== "edit" || !photos[index] || !document.querySelector("input[name=category]:checked")) return false;
   const p = photos[index], f = form();
   return f.category !== p.category || f.caption !== (p.caption || "") || f.featured !== Boolean(p.featured);
 }
@@ -287,12 +343,20 @@ function renderJump() {
     b.textContent = `${c} (${count}${featured ? `, ★${featured}` : ""})`;
     b.disabled = first < 0;
     if (photos[index] && photos[index].category === c) b.className = "current";
-    b.onclick = () => go(first);
+    if (mode === "reorder") {
+      b.disabled = count === 0;
+      b.className = c === rCategory ? "current" : "";
+      b.onclick = () => openReorder(c);
+    } else {
+      b.onclick = () => go(first);
+    }
     $("jump").appendChild(b);
   }
 }
 
 function show() {
+  mode = "edit"; document.body.classList.remove("reordering");
+  $("modeEdit").className = "mode current"; $("modeReorder").className = "mode";
   disarmRemove();
   if (!photos.length) { $("stage").textContent = "gallery.yml has no photos left."; return; }
   const p = photos[index];
@@ -323,9 +387,9 @@ function arrow(cls, text, step) {
   return b;
 }
 
-function go(i) {
+function go(i, force) {
   if (i < 0 || i >= photos.length || busy) return;
-  if (isDirty() && !window.__confirmLeave) {
+  if (!force && isDirty() && !window.__confirmLeave) {
     setStatus("Unsaved changes: save them, or press the same key again to discard.", "dirty");
     window.__confirmLeave = true;
     return;
@@ -413,6 +477,7 @@ $("save").onclick = saveAndNext;
 $("back").onclick = () => go(index - 1);
 $("caption").addEventListener("input", () => { window.__confirmLeave = false; });
 document.addEventListener("keydown", (e) => {
+  if (mode === "reorder") { reorderKey(e); return; }
   if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); saveAndNext(); }
   else if (e.altKey && e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
   else if (e.altKey && e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
@@ -423,12 +488,113 @@ document.addEventListener("keydown", (e) => {
 });
 window.addEventListener("beforeunload", (e) => { if (photos[index] && isDirty()) e.preventDefault(); });
 
+// ---- reorder mode ----
+let mode = "edit", rCategory = null, rSelected = null, rSaving = Promise.resolve();
+const rStatus = (text, kind) => { $("rstatus").textContent = text; $("rstatus").className = "status " + (kind || ""); };
+
+function openReorder(category) {
+  if (mode === "edit" && photos.length && isDirty()) {
+    setStatus("Unsaved changes: save them first (or undo them) before switching to reorder.", "dirty");
+    return;
+  }
+  mode = "reorder"; document.body.classList.add("reordering");
+  $("modeEdit").className = "mode"; $("modeReorder").className = "mode current";
+  rCategory = category || rCategory || (photos[index] && photos[index].category) || categories[0];
+  history.replaceState(null, "", "#reorder:" + rCategory);
+  $("rtitle").textContent = rCategory;
+  $("rpreview").href = `${previewUrl}/furniture#${rCategory}`;
+  rStatus("");
+  renderReorder();
+  renderJump();
+}
+
+function tile(p, n) {
+  const t = document.createElement("div");
+  t.className = "tile" + (p.url === rSelected ? " selected" : "");
+  t.draggable = true; t.dataset.url = p.url; t.title = p.caption || "";
+  t.innerHTML = `<img src="${thumb(p.url)}" alt="" loading="lazy"><span class="num">${n}</span>` +
+                (p.caption ? `<span class="cap"></span>` : "");
+  if (p.caption) t.querySelector(".cap").textContent = p.caption;
+  t.onclick = () => { rSelected = p.url; document.querySelectorAll(".tile.selected").forEach((x) => x.classList.remove("selected")); t.classList.add("selected"); };
+  t.ondblclick = () => go(photos.findIndex((q) => q.url === p.url), true);
+  t.ondragstart = (e) => { rSelected = p.url; t.classList.add("dragging"); e.dataTransfer.effectAllowed = "move"; };
+  t.ondragend = () => { t.classList.remove("dragging"); commitOrder(); };
+  return t;
+}
+
+function renderReorder() {
+  const inCat = photos.filter((p) => p.category === rCategory);
+  const featured = inCat.filter((p) => p.featured), rest = inCat.filter((p) => !p.featured);
+  const body = $("rbody"); body.innerHTML = "";
+  const group = (title, list, cls) => {
+    if (!list.length) return;
+    const h = document.createElement("h2"); h.textContent = title; body.appendChild(h);
+    const g = document.createElement("div"); g.className = cls;
+    list.forEach((p, i) => g.appendChild(tile(p, i + 1)));
+    // dragging over a photo drops it before or after that photo, by which half you're over
+    g.ondragover = (e) => {
+      const dragged = document.querySelector(".tile.dragging");
+      const over = e.target.closest(".tile");
+      if (!dragged || dragged.parentElement !== g) return;  // featured and the rest stay separate
+      e.preventDefault();
+      if (!over || over === dragged) return;
+      const r = over.getBoundingClientRect();
+      g.insertBefore(dragged, e.clientY < r.top + r.height / 2 ? over : over.nextSibling);
+    };
+    body.appendChild(g);
+  };
+  group(`Featured: full width at the top, top to bottom (${featured.length})`, featured, "rfeatured");
+  group(`The rest: in columns, top to bottom then left to right, like the page (${rest.length})`, rest, "rmasonry");
+}
+
+function domOrder() { return [...document.querySelectorAll("#rbody .tile")].map((t) => t.dataset.url); }
+
+function commitOrder() {
+  const urls = domOrder();
+  const current = photos.filter((p) => p.category === rCategory).map((p) => p.url);
+  if (urls.join() === current.join()) { renderReorder(); return; }
+  // saves run one after another, so quick moves land in order
+  rSaving = rSaving.then(async () => {
+    rStatus("Saving…");
+    try {
+      photos = await post("/api/reorder", { category: rCategory, urls });
+      rStatus("Saved.", "ok");
+    } catch (e) { rStatus(e.message, "error"); }
+    renderReorder();
+  });
+}
+
+function reorderKey(e) {
+  if (!rSelected || e.altKey || e.metaKey || e.ctrlKey) return;
+  const t = document.querySelector(`.tile[data-url="${CSS.escape(rSelected)}"]`);
+  if (!t) return;
+  const g = t.parentElement;
+  if (["ArrowLeft", "ArrowUp"].includes(e.key) && t.previousElementSibling) g.insertBefore(t, t.previousElementSibling);
+  else if (["ArrowRight", "ArrowDown"].includes(e.key) && t.nextElementSibling) g.insertBefore(t.nextElementSibling, t);
+  else if (e.key === "Home") g.insertBefore(t, g.firstElementChild);
+  else if (e.key === "End") g.appendChild(t);
+  else if (e.key === "Escape") { rSelected = null; t.classList.remove("selected"); return; }
+  else return;
+  e.preventDefault();
+  commitOrder();
+  const moved = document.querySelector(`.tile[data-url="${CSS.escape(rSelected)}"]`);
+  if (moved) moved.scrollIntoView({ block: "nearest" });
+}
+
+$("modeEdit").onclick = () => { if (mode !== "edit" && photos.length) { index = Math.max(0, index); show(); } };
+$("modeReorder").onclick = () => openReorder();
+
 (async () => {
   const data = await (await fetch("/api/photos")).json();
   photos = data.photos; categories = data.categories; previewUrl = data.previewUrl;
   $("cats").innerHTML = categories.map((c, i) =>
     `<label><input type="radio" name="category" value="${c}"> ${c}<kbd>${i + 1}</kbd></label>`).join("");
   if (!photos.length) { $("stage").textContent = "gallery.yml has no photos yet."; return; }
+  if (location.hash.startsWith("#reorder")) {
+    const c = decodeURIComponent(location.hash.split(":")[1] || "");
+    openReorder(categories.includes(c) ? c : null);
+    return;
+  }
   const fromHash = Number(location.hash.slice(1));
   index = fromHash >= 1 && fromHash <= photos.length ? fromHash - 1 : 0;
   show();

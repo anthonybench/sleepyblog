@@ -65,7 +65,7 @@ A mistake in the file (a missing field or a misspelled category) **fails the bui
 
 ### Common Edits
 
-To review every photo one at a time in a browser and change its category, caption, or featured flag (or remove it), run `./_tools/organize_furniture.py`. It keeps the file sorted by category (`--sort` just sorts it). Or edit the file by hand:
+To review every photo one at a time in a browser and change its category, caption, or featured flag (or remove it), run `./_tools/organize_furniture.py`. Its **Reorder** mode shows a category laid out like the page, and you drag photos (or use the arrow keys) to reorder them. It keeps the file sorted by category (`--sort` just sorts it). Or edit the file by hand:
 
 - **Reorder:** move entries up or down. Within a category, photos show in file order: the featured ones first, then the rest.
 - **Change a caption, category, or featured flag:** edit the field.
