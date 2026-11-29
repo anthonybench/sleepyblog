@@ -333,7 +333,7 @@ PAGE = r"""<!doctype html>
       <div class="suffix"><input type="text" id="newName" required><span>.jpg</span></div>
     </div>
     <div style="margin-bottom:16px">
-      <label>Category <span class="hint">(Alt+1–6)</span></label>
+      <label>Category <span class="hint">(Alt+number)</span></label>
       <div class="cats" id="cats"></div>
     </div>
     <div style="margin-bottom:16px">

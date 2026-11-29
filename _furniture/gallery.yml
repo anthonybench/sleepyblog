@@ -7,7 +7,7 @@
 # - url: https://media.sleepyblog.org/AbCd1234.jpg   # full-size photo on R2
 #   width: 1920                                      # pixel size of that photo
 #   height: 2560
-#   category: tables   # tables | shelving | cabinetry | trim | seating | not-furniture
+#   category: tables-and-seating   # or: shelving | cabinetry | trim | not-furniture
 #   caption: Walnut coffee table                     # optional
 #   featured: true                                   # optional
 
@@ -15,120 +15,134 @@ photos:
   - url: https://media.sleepyblog.org/DNp5J74x.jpg
     width: 1707
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "a project to test bar top self leveling finish, self leveling my ass"
   - url: https://media.sleepyblog.org/2AS0ZNWz.jpg
     width: 2560
     height: 1707
-    category: tables
+    category: tables-and-seating
     caption: "testing a paint + waterproof seal on 1/2\" ply, lasted several Alaskan winters"
   - url: https://media.sleepyblog.org/ZRjKk9RI.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "the frame for my attempt at a kneeling table"
   - url: https://media.sleepyblog.org/tTRXi5BA.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/h7et29zc.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/IpRulvqw.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "the finished result of a kneeling table i made for a small apartment"
   - url: https://media.sleepyblog.org/TkQWBnCv.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "the finished result of a kneeling table i made for a small apartment"
   - url: https://media.sleepyblog.org/E8nacslV.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "the table top and back splash, not the cabinets, this was a craft room counter"
   - url: https://media.sleepyblog.org/kX4Gq2BX.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/0f8uRfxV.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/s0QSvqIG.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/fRpS1gc5.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
     caption: "i found old speaker stands in my parent's crawl space, and figured they'd make good table legs, a friend helped me burn the art, can't remember which one she and i did"
     featured: true
   - url: https://media.sleepyblog.org/o1BBsvUD.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/WN7S4q9B.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "half finished kitchen bar"
   - url: https://media.sleepyblog.org/gAoZHJBX.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
     caption: "sapele ply with a sapele hardwood border, dowel-jointed."
     featured: true
   - url: https://media.sleepyblog.org/PrKfBbF3.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/90IJgIKC.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/BHaMYCbs.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/an6ERm7j.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/GT6An5Gv.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/Btx65JdK.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/R0mF7zKM.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/o8xmubxW.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
     caption: "another desk top, all hardwood (eastern ash, sapele border)"
     featured: true
   - url: https://media.sleepyblog.org/a64IRPce.jpg
     width: 2560
     height: 1920
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/WIom4IVl.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/Z2VSJtQ3.jpg
     width: 1920
     height: 2560
-    category: tables
+    category: tables-and-seating
+  - url: https://media.sleepyblog.org/sGz7o9Nk.jpg
+    width: 1707
+    height: 2560
+    category: tables-and-seating
+    caption: "a lazy concept test of skate decks as seating"
+  - url: https://media.sleepyblog.org/wro5Xt2H.jpg
+    width: 1920
+    height: 2560
+    category: tables-and-seating
+    caption: "base for a kneeling table bench, my plan was to affix 8lb carpet pad"
+  - url: https://media.sleepyblog.org/HvZhnq3k.jpg
+    width: 1920
+    height: 2560
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/Vo3AqlCj.jpg
     width: 1707
     height: 2560
@@ -519,20 +533,6 @@ photos:
     width: 2560
     height: 1920
     category: trim
-  - url: https://media.sleepyblog.org/sGz7o9Nk.jpg
-    width: 1707
-    height: 2560
-    category: seating
-    caption: "a lazy concept test of skate decks as seating"
-  - url: https://media.sleepyblog.org/wro5Xt2H.jpg
-    width: 1920
-    height: 2560
-    category: seating
-    caption: "base for a kneeling table bench, my plan was to affix 8lb carpet pad"
-  - url: https://media.sleepyblog.org/HvZhnq3k.jpg
-    width: 1920
-    height: 2560
-    category: seating
   - url: https://media.sleepyblog.org/93dZbhYS.jpg
     width: 1920
     height: 2560

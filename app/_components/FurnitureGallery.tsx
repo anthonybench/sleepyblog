@@ -5,6 +5,7 @@ import {
     type FurnitureCategory,
     type FurniturePhoto,
     furnitureCategories,
+    getFurnitureCategoryLabel,
 } from "@/app/_lib/types/furniture";
 import { getThumbnailUrl } from "@/app/_lib/utils/media";
 
@@ -27,7 +28,7 @@ function Featured({ photos }: { photos: FurniturePhoto[] }): JSX.Element {
                             />
                             <Image
                                 src={photo.url}
-                                alt={photo.caption ?? `${photo.category} photo`}
+                                alt={photo.caption ?? `${getFurnitureCategoryLabel(photo.category)} photo`}
                                 width={photo.width}
                                 height={photo.height}
                                 unoptimized // served from R2, already sized
@@ -53,7 +54,7 @@ function Masonry({ photos }: { photos: FurniturePhoto[] }): JSX.Element {
                     <a href={photo.url} target="_blank" rel="noopener noreferrer">
                         <Image
                             src={getThumbnailUrl(photo.url)}
-                            alt={photo.caption ?? `${photo.category} photo`}
+                            alt={photo.caption ?? `${getFurnitureCategoryLabel(photo.category)} photo`}
                             width={photo.width}
                             height={photo.height}
                             loading="lazy"
@@ -105,7 +106,7 @@ export default function FurnitureGallery({ photos }: { photos: FurniturePhoto[] 
                         className={c === category ? "selected" : ""}
                         onClick={() => setCategory(c)}
                     >
-                        {c}
+                        {getFurnitureCategoryLabel(c)}
                     </button>
                 ))}
             </nav>

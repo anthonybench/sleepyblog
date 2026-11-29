@@ -17,7 +17,7 @@ How the `/furniture` photo gallery works, and how to add, change, or remove phot
 
     | Question | Notes                                                                                                  |
     | -------- | ------------------------------------------------------------------------------------------------------ |
-    | Category | `tables`, `shelving`, `cabinetry`, `trim`, `seating`, or `not-furniture`. Defaults to the previous answer |
+    | Category | `tables-and-seating`, `shelving`, `cabinetry`, `trim`, or `not-furniture`. Defaults to the previous answer |
     | Caption  | Optional. Press Enter to leave it out                                                                  |
     | Featured | Featured photos show full width at the top of their category. Save it for your best work             |
 
@@ -43,13 +43,13 @@ photos:
     - url: https://media.sleepyblog.org/AbCd1234.jpg
       width: 1920
       height: 2560
-      category: tables
+      category: tables-and-seating
       caption: "Walnut coffee table"
       featured: true
     - url: https://media.sleepyblog.org/EfGh5678.jpg
       width: 2560
       height: 1920
-      category: seating
+      category: shelving
 ```
 
 | Field      | Required | Notes                                                                                           |
@@ -82,7 +82,7 @@ To review every photo one at a time in a browser and change its category, captio
 | `app/_lib/utils/media.ts`             | `getThumbnailUrl()`: a photo's 1024px copy (shared with post galleries)        |
 | `app/_lib/styles/main.css`            | The "Furniture" section at the end                                             |
 
-- **Tabs:** one per category, always shown, even when empty ("Nothing here yet."). The page opens on the first category with photos. The selected tab is kept in the URL hash, so `sleepyblog.org/furniture#seating` links straight to it.
+- **Tabs:** one per category, always shown, even when empty ("Nothing here yet."). The page opens on the first category with photos. The selected tab is kept in the URL hash, so `sleepyblog.org/furniture#shelving` links straight to it.
 - **Featured photos** load full size, one per row. Their height is capped so tall photos don't fill several screens, and the leftover space shows a blurred copy of the same photo instead of cropping it.
 - **The rest** load their 1024px copies in masonry columns (three on desktop, fewer on narrow screens).
 - **Clicking any photo** opens the full-size original in a new tab.
@@ -91,7 +91,7 @@ To review every photo one at a time in a browser and change its category, captio
 
 Categories live in two places that must match:
 
-1. `furnitureCategories` in `app/_lib/types/furniture.ts`, which sets the tabs and their order.
+1. `furnitureCategories` in `app/_lib/types/furniture.ts`, which sets the tabs and their order. A tab shows the category as written unless `furnitureCategoryLabels` (same file) gives it other text, like `tables-and-seating` → "tables & seating".
 2. `FURNITURE_CATEGORIES` in `_tools/add_media.py`, which sets the tool's choices.
 
 When renaming, update the matching `category:` values in `gallery.yml` too, or the build fails.
