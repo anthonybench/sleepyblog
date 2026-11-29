@@ -2,9 +2,11 @@
 """Review the /furniture gallery one photo at a time in a browser, and revise each entry.
 
 Walks through `_furniture/gallery.yml` in order and lets you change each photo's
-category, caption, and featured flag. Saving rewrites the gallery file, kept sorted by
+category, caption, and featured flag, or remove it from the gallery (with an undo). Saving rewrites the gallery file, kept sorted by
 category (in the tab order from add_media.py's FURNITURE_CATEGORIES; within a category,
-photos keep their order). The photos themselves on R2 are never touched.
+photos keep their order). The photos themselves on R2 are never touched: a removed
+photo's files stay there, and its URL is printed in the terminal in case you want to
+delete them in the Cloudflare dashboard.
 
 Each photo has a link to its tab on the Vercel preview, so you can check how it looks
 once you've pushed. Your place is kept in the page URL (#12), so reloading is safe.
@@ -70,9 +72,11 @@ def write_photos(photos: list[dict]) -> None:
             lines.append(f"    caption: {json.dumps(photo['caption'], ensure_ascii=False)}")
         if photo.get("featured"):
             lines.append("    featured: true")
+    if not photos:
+        lines = ["photos: []"]
     new_text = header + "\n".join(lines) + "\n"
 
-    written = yaml.safe_load(new_text)["photos"]
+    written = yaml.safe_load(new_text)["photos"] or []
     expected = [{k: p[k] for k in FIELDS if p.get(k)} for p in photos]
     if [{k: v for k, v in p.items() if v} for p in written] != expected:
         raise RuntimeError("gallery.yml didn't round-trip; nothing was written")
@@ -111,29 +115,70 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json({"error": "not found"}, 404)
 
     def do_POST(self) -> None:
-        if self.path != "/api/save":
+        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        actions = {"/api/save": self.save, "/api/remove": self.remove, "/api/restore": self.restore}
+        if self.path not in actions:
             self.send_json({"error": "not found"}, 404)
             return
-        body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+        with gallery_lock:
+            actions[self.path](body)
+
+    def write_and_reply(self, photos: list[dict]) -> bool:
+        """Sort and write the gallery, then send back the new list. Returns whether it worked."""
+        photos = sort_by_category(photos)
+        try:
+            write_photos(photos)
+        except Exception as error:
+            self.send_json({"error": str(error)}, 500)
+            return False
+        self.send_json({"photos": photos})
+        return True
+
+    def remove(self, body: dict) -> None:
+        """Take a photo out of the gallery; the reply lets the page offer an undo."""
+        photos = read_photos()
+        index = next((i for i, p in enumerate(photos) if p["url"] == body.get("url")), None)
+        if index is None:
+            self.send_json({"error": "That photo isn't in gallery.yml anymore."}, 404)
+            return
+        removed = photos.pop(index)
+        if self.write_and_reply(photos):
+            print(f"Removed {removed['url']} ({removed['category']})", flush=True)
+
+    def restore(self, body: dict) -> None:
+        """Undo a removal: put the entry back where it was."""
+        photo = body.get("photo") or {}
+        photos = read_photos()
+        if (
+            not str(photo.get("url", "")).startswith("https://")
+            or photo.get("category") not in FURNITURE_CATEGORIES
+            or not isinstance(photo.get("width"), int)
+            or not isinstance(photo.get("height"), int)
+        ):
+            self.send_json({"error": "Can't restore that entry."}, 400)
+            return
+        if any(p["url"] == photo["url"] for p in photos):
+            self.send_json({"photos": photos})  # already back
+            return
+        entry = {k: photo[k] for k in FIELDS if k in photo}
+        photos.insert(min(int(body.get("index", len(photos))), len(photos)), entry)
+        if self.write_and_reply(photos):
+            print(f"Restored {photo['url']}", flush=True)
+
+    def save(self, body: dict) -> None:
+        """Update one photo's category, caption, and featured flag."""
         if body.get("category") not in FURNITURE_CATEGORIES:
             self.send_json({"error": "Pick a category."}, 400)
             return
-        with gallery_lock:
-            photos = read_photos()
-            photo = next((p for p in photos if p["url"] == body.get("url")), None)
-            if not photo:
-                self.send_json({"error": "That photo isn't in gallery.yml anymore."}, 404)
-                return
-            photo["category"] = body["category"]
-            photo["caption"] = str(body.get("caption", "")).strip()
-            photo["featured"] = bool(body.get("featured"))
-            photos = sort_by_category(photos)
-            try:
-                write_photos(photos)
-            except Exception as error:
-                self.send_json({"error": str(error)}, 500)
-                return
-        self.send_json({"photos": photos})
+        photos = read_photos()
+        photo = next((p for p in photos if p["url"] == body.get("url")), None)
+        if not photo:
+            self.send_json({"error": "That photo isn't in gallery.yml anymore."}, 404)
+            return
+        photo["category"] = body["category"]
+        photo["caption"] = str(body.get("caption", "")).strip()
+        photo["featured"] = bool(body.get("featured"))
+        self.write_and_reply(photos)
 
 
 PAGE = r"""<!doctype html>
@@ -172,11 +217,14 @@ PAGE = r"""<!doctype html>
   .cats label:has(input:checked) { border-color:var(--accent); background:#d9a25f22; }
   .cats kbd { margin-left:auto; color:var(--dim); font-size:11px; }
   .check { display:flex; gap:8px; align-items:center; color:var(--text); font-size:14px; cursor:pointer; margin:0; }
-  .buttons { display:grid; grid-template-columns:1fr 2fr; gap:8px; margin-top:auto; }
+  .buttons { display:grid; grid-template-columns:1fr 1fr 2fr; gap:8px; margin-top:auto; }
   button { padding:10px; border-radius:6px; border:1px solid var(--line); background:var(--bg);
            color:var(--text); font:inherit; cursor:pointer; }
   button:hover { border-color:var(--dim); }
   button.save { background:var(--accent); color:#1a1a1a; border:none; font-weight:600; }
+  button.remove { color:var(--danger); }
+  button.remove.armed { background:var(--danger); color:#1a1a1a; border-color:var(--danger); }
+  .status button { padding:2px 8px; margin-left:6px; font-size:13px; }
   button:disabled { opacity:.5; cursor:default; }
   .status { font-size:13px; min-height:1em; }
   .status.error { color:var(--danger); } .status.ok { color:var(--ok); } .status.dirty { color:var(--accent); }
@@ -207,10 +255,12 @@ PAGE = r"""<!doctype html>
   <div class="status" id="status"></div>
   <div class="buttons">
     <button id="back" title="Alt+←">← Back</button>
+    <button class="remove" id="remove" title="Remove from the gallery (click twice)">Remove</button>
     <button class="save" id="save" title="Ctrl/⌘+Enter">Save &amp; next →</button>
   </div>
   <div class="hint">Ctrl/⌘+Enter saves and moves on (just moves on if nothing changed). Alt+←/→ moves without saving.
-    Changing a category moves the photo into that category's group in gallery.yml.</div>
+    Changing a category moves the photo into that category's group in gallery.yml.
+    Remove (click twice) takes the photo out of gallery.yml; its files stay on R2.</div>
 </aside>
 <script>
 let photos = [], categories = [], previewUrl = "", index = 0, busy = false;
@@ -243,6 +293,8 @@ function renderJump() {
 }
 
 function show() {
+  disarmRemove();
+  if (!photos.length) { $("stage").textContent = "gallery.yml has no photos left."; return; }
   const p = photos[index];
   history.replaceState(null, "", "#" + (index + 1));
   const inCat = photos.filter((q) => q.category === p.category);
@@ -307,6 +359,56 @@ async function saveAndNext() {
   finally { busy = false; }
 }
 
+// remove takes two clicks (not confirm(), which a browser can be told to stop showing)
+let removeArmed = null;
+function disarmRemove() {
+  clearTimeout(removeArmed); removeArmed = null;
+  $("remove").textContent = "Remove"; $("remove").classList.remove("armed");
+}
+async function post(url, data) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" },
+                                 body: JSON.stringify(data) });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error || res.statusText);
+  return body.photos;
+}
+async function removeCurrent() {
+  if (!removeArmed) {
+    $("remove").textContent = "Sure? Click again"; $("remove").classList.add("armed");
+    removeArmed = setTimeout(disarmRemove, 3000);
+    return;
+  }
+  if (busy) return;
+  busy = true;
+  const removed = photos[index], removedAt = index;
+  try {
+    photos = await post("/api/remove", { url: removed.url });
+    // the next photo slides into this spot
+    index = Math.max(0, Math.min(index, photos.length - 1));
+    window.__confirmLeave = false;
+    show();
+    $("status").className = "status ok";
+    $("status").textContent = "Removed.";
+    const undo = document.createElement("button");
+    undo.textContent = "Undo";
+    undo.onclick = () => restore(removed, removedAt);
+    $("status").appendChild(undo);
+  } catch (e) { setStatus(e.message, "error"); }
+  finally { busy = false; }
+}
+async function restore(photo, at) {
+  if (busy) return;
+  busy = true;
+  try {
+    photos = await post("/api/restore", { photo, index: at });
+    index = Math.max(0, photos.findIndex((q) => q.url === photo.url));
+    show();
+    setStatus("Restored.", "ok");
+  } catch (e) { setStatus(e.message, "error"); }
+  finally { busy = false; }
+}
+
+$("remove").onclick = removeCurrent;
 $("save").onclick = saveAndNext;
 $("back").onclick = () => go(index - 1);
 $("caption").addEventListener("input", () => { window.__confirmLeave = false; });

@@ -44,12 +44,13 @@ photos:
     width: 1920
     height: 2560
     category: tables-and-seating
-    caption: "the finished result of a kneeling table i made for a small apartment"
+    caption: "the finished result of a kneeling table i made for a small duplex"
+    featured: true
   - url: https://media.sleepyblog.org/E8nacslV.jpg
     width: 1920
     height: 2560
     category: tables-and-seating
-    caption: "the table top and back splash, not the cabinets, this was a craft room counter"
+    caption: "the table top and back splash (not the cabinets), this was a craft room counter"
   - url: https://media.sleepyblog.org/kX4Gq2BX.jpg
     width: 1920
     height: 2560
@@ -66,7 +67,7 @@ photos:
     width: 2560
     height: 1920
     category: tables-and-seating
-    caption: "i found old speaker stands in my parent's crawl space, and figured they'd make good table legs, a friend helped me burn the art, can't remember which one she and i did"
+    caption: "i found old speaker stands in my parent's crawl space, and figured they'd make good table legs if i restored them, a friend helped me burn the art, can't remember which one she and i did"
     featured: true
   - url: https://media.sleepyblog.org/o1BBsvUD.jpg
     width: 2560
@@ -143,15 +144,34 @@ photos:
     width: 1920
     height: 2560
     category: tables-and-seating
+  - url: https://media.sleepyblog.org/Um6OIpHC.jpg
+    width: 2560
+    height: 1920
+    category: tables-and-seating
+    featured: true
+  - url: https://media.sleepyblog.org/5XLkGD43.jpg
+    width: 1920
+    height: 2560
+    category: tables-and-seating
+    featured: true
+  - url: https://media.sleepyblog.org/gw36RVgb.jpg
+    width: 1920
+    height: 2560
+    category: tables-and-seating
+  - url: https://media.sleepyblog.org/eOJA3Z6T.jpg
+    width: 1920
+    height: 2560
+    category: tables-and-seating
   - url: https://media.sleepyblog.org/Vo3AqlCj.jpg
     width: 1707
     height: 2560
     category: shelving
+    caption: "niche dowel shelving"
   - url: https://media.sleepyblog.org/94vuaiuV.jpg
     width: 1707
     height: 2560
     category: shelving
-    caption: "ugly as sin, but used only the worst scraps"
+    caption: "ugly as sin, but used only pine scrap"
   - url: https://media.sleepyblog.org/NVTfXROy.jpg
     width: 1707
     height: 2560
@@ -184,15 +204,11 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-  - url: https://media.sleepyblog.org/TxlGRuIp.jpg
-    width: 1696
-    height: 2560
-    category: shelving
-    caption: "another attempt at cabin rustic"
   - url: https://media.sleepyblog.org/cy7vK91k.jpg
     width: 1920
     height: 2560
     category: shelving
+    caption: "open dowel shelf for a record player"
   - url: https://media.sleepyblog.org/ikvo44uw.jpg
     width: 1920
     height: 2560
@@ -201,22 +217,21 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-    caption: "a test concept for a \"remote bucket\", because i always lost my remotes in my bed"
+    caption: "a test concept for a \"remote bucket\", because i always lost my remotes in my bed, it had a felt liner to make it quieter 🤣"
   - url: https://media.sleepyblog.org/SoTMLiJA.jpg
     width: 1920
     height: 2560
     category: shelving
-    caption: "it had a felt liner to make it quieter"
   - url: https://media.sleepyblog.org/vAL5trO1.jpg
     width: 2560
     height: 1920
     category: shelving
-    caption: "skateboard truck skiis for a shelving abomination i tried"
+    caption: "skateboard truck skis for a shelving abomination"
   - url: https://media.sleepyblog.org/56Gyb1bA.jpg
     width: 1920
     height: 2560
     category: shelving
-    caption: "this thing was for my sister, to slide in front of a treadmill and allow for shelving, very weird concept"
+    caption: "this thing was for my sister, to slide in front of a treadmill and allow for shelving, very weird concept but highly amusing"
     featured: true
   - url: https://media.sleepyblog.org/RFvhfb5K.jpg
     width: 1920
@@ -226,28 +241,6 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-  - url: https://media.sleepyblog.org/NtdYE2Ma.jpg
-    width: 2560
-    height: 1920
-    category: shelving
-    caption: "a large nightstand with space to fit a specific electric \"fireplace\", this traveled with me for several apartments, as annoying as it was to move i loved this thing"
-  - url: https://media.sleepyblog.org/PDNAU7ji.jpg
-    width: 2560
-    height: 1920
-    category: shelving
-  - url: https://media.sleepyblog.org/42XvyjOw.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-  - url: https://media.sleepyblog.org/AzX93pWj.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-  - url: https://media.sleepyblog.org/cdhydbLX.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-    featured: true
   - url: https://media.sleepyblog.org/l2p6bxlE.jpg
     width: 1920
     height: 2560
@@ -258,11 +251,6 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-  - url: https://media.sleepyblog.org/1gasYqpj.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-    caption: "table saw sled for cutting circles, to do near perfect circular shelving"
   - url: https://media.sleepyblog.org/Mrz3OFue.jpg
     width: 1920
     height: 2560
@@ -272,12 +260,12 @@ photos:
     width: 2560
     height: 1920
     category: shelving
-    caption: "i think i left it in that apartment..."
+    caption: "pretty sure i left it in that apartment..."
   - url: https://media.sleepyblog.org/gvp308v7.jpg
     width: 1920
     height: 2560
     category: shelving
-    caption: "an open dresser exploring shape more with shelves that extended beyond the side walls, and shallow dividers"
+    caption: "an open dresser that explored shape with shelves that extended beyond the side walls, with shallow dividers"
     featured: true
   - url: https://media.sleepyblog.org/6di72OIR.jpg
     width: 1920
@@ -360,7 +348,7 @@ photos:
     width: 1920
     height: 2560
     category: shelving
-    caption: "western cedar closet shelf"
+    caption: "western cedar live edge for a closet"
   - url: https://media.sleepyblog.org/iSW4D7cc.jpg
     width: 1920
     height: 2560
@@ -370,24 +358,6 @@ photos:
     height: 1920
     category: shelving
   - url: https://media.sleepyblog.org/dsgIl1w5.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-  - url: https://media.sleepyblog.org/Um6OIpHC.jpg
-    width: 2560
-    height: 1920
-    category: shelving
-    featured: true
-  - url: https://media.sleepyblog.org/5XLkGD43.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-    featured: true
-  - url: https://media.sleepyblog.org/gw36RVgb.jpg
-    width: 1920
-    height: 2560
-    category: shelving
-  - url: https://media.sleepyblog.org/eOJA3Z6T.jpg
     width: 1920
     height: 2560
     category: shelving
@@ -404,6 +374,33 @@ photos:
     width: 1707
     height: 2560
     category: shelving
+  - url: https://media.sleepyblog.org/cdhydbLX.jpg
+    width: 1920
+    height: 2560
+    category: cabinetry
+    featured: true
+  - url: https://media.sleepyblog.org/AzX93pWj.jpg
+    width: 1920
+    height: 2560
+    category: cabinetry
+  - url: https://media.sleepyblog.org/42XvyjOw.jpg
+    width: 1920
+    height: 2560
+    category: cabinetry
+  - url: https://media.sleepyblog.org/PDNAU7ji.jpg
+    width: 2560
+    height: 1920
+    category: cabinetry
+  - url: https://media.sleepyblog.org/NtdYE2Ma.jpg
+    width: 2560
+    height: 1920
+    category: cabinetry
+    caption: "a large nightstand with space to fit a specific electric \"fireplace\", this traveled with me for several apartments, as annoying as it was to move i loved this thing"
+  - url: https://media.sleepyblog.org/TxlGRuIp.jpg
+    width: 1696
+    height: 2560
+    category: cabinetry
+    caption: "another attempt at cabin rustic"
   - url: https://media.sleepyblog.org/78WI5ugV.jpg
     width: 1707
     height: 2560
@@ -440,7 +437,7 @@ photos:
     width: 2560
     height: 1920
     category: cabinetry
-    caption: "my dad called this the mona lisa, this was me trying a louvered cabinet door"
+    caption: "my dad called this the mona lisa, this was my first attempt at a louvered cabinet door"
     featured: true
   - url: https://media.sleepyblog.org/uDxtjFEh.jpg
     width: 1920
@@ -507,7 +504,7 @@ photos:
     width: 1920
     height: 2560
     category: trim
-    caption: "found this antler on a hike"
+    caption: "found this antler on a hike, i used a projector to trace the shield outline to trace with a jigsaw"
   - url: https://media.sleepyblog.org/h1J1LvXI.jpg
     width: 1920
     height: 2560
@@ -533,6 +530,11 @@ photos:
     width: 2560
     height: 1920
     category: trim
+  - url: https://media.sleepyblog.org/1gasYqpj.jpg
+    width: 1920
+    height: 2560
+    category: not-furniture
+    caption: "table saw sled for cutting circles, to do near perfect circular shelving"
   - url: https://media.sleepyblog.org/93dZbhYS.jpg
     width: 1920
     height: 2560
@@ -664,7 +666,7 @@ photos:
     width: 2560
     height: 1920
     category: not-furniture
-    caption: "saw this on youtube and had to try making it"
+    caption: "saw this on youtube and had to try making it, a \"snake cube\" puzzle, pretty neat! i used a hair band to join them"
     featured: true
   - url: https://media.sleepyblog.org/xw011Bo1.jpg
     width: 1920
@@ -705,7 +707,7 @@ photos:
     width: 1920
     height: 2560
     category: not-furniture
-    caption: "demo gear assembly, with a goober"
+    caption: "demo gear assembly, dingus included"
     featured: true
   - url: https://media.sleepyblog.org/S4OITIAu.jpg
     width: 2560
@@ -773,7 +775,7 @@ photos:
     width: 1920
     height: 2560
     category: not-furniture
-    caption: "my un-inspirational medal rack for running medals"
+    caption: "my un-inspirational medal rack for hanging running medals"
     featured: true
   - url: https://media.sleepyblog.org/ZuhiCObl.jpg
     width: 1920
