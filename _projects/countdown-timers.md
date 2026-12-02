@@ -3,7 +3,7 @@ name: countdown-timers
 tagline: A self-hostable wall of countdown timers, driven by one YAML file.
 status: active
 year: 2026
-order: 4
+order: 5
 featured: false
 tech: [typescript, react, docker, nginx]
 install: docker run -p 7070:80 sleepyboy/countdown-timers
