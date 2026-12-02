@@ -3,7 +3,7 @@ name: SleepyLinkTree
 tagline: The GitHub Pages landing page where this blog's theme switcher and look were first prototyped.
 status: maintained
 year: 2019
-order: 5
+order: 6
 featured: false
 tech: [typescript, next.js, tailwind, headless-ui, github-pages]
 install: open https://anthonybench.github.io

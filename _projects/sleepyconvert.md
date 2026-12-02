@@ -3,7 +3,7 @@ name: sleepyconvert
 tagline: Convert data, images, and documents between formats quickly.
 status: active
 year: 2025
-order: 3
+order: 4
 featured: false
 tech: [python, typer, pandas]
 install: uv tool install sleepyconvert
