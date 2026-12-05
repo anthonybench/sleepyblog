@@ -29,16 +29,22 @@ set up. Every command takes a comma-separated list of profiles, like `dev,stg,us
 
 ## What it can do
 
-- **`sql`**: run a statement (or a `.sql` file) on each workspace's serverless warehouse,
-  total a column across all of them with `--sum`, or collect every row into one CSV
+- **`sql`**: run SQL (one statement, several separated by `;`, or a `.sql` file) on each
+  workspace's serverless warehouse, total a column across all of them with `--sum`, or
+  collect every row into one CSV
 - **`run-job`**: trigger a job by name in each workspace
+- **`run-notebook`**: run a notebook on your personal cluster in each workspace, like
+  clicking **Run all**, without creating a job. Pass widget values with `--param`, and
+  `--wait` for the results
 - **`grant`**: grant Unity Catalog privileges on a table, schema, or whole catalog
 - **`write-secret` / `create-scope`**: keep secrets in sync everywhere
-- **`put-file` / `propagate-file` / `pull-repo`**: ship notebooks and code to every workspace
+- **`put-file` / `propagate-file` / `pull-repo`**: ship notebooks and code to every workspace,
+  with a link to each copy
 - **`create-workspace-folder`**: create the same folder in each workspace, skipping any that already have it
 - **`dash-links`**: find a dashboard by name and get its published link in each workspace
 - **`groups-audit`**: audit account-level groups and their members
 - **`update-clusters`**: make sure you have a pinned, latest-LTS personal cluster in each one
+  (the one `run-notebook` uses)
 - **`snippets`**: quick cheat sheets: Databricks path conventions (`paths`), or your configured
   workspaces and their regions (`workspaces`)
 - **`about`**: print the PyPI and GitHub links, and **`-v`** for the version
@@ -66,4 +72,16 @@ eu-west-1      512
 region     tenants
 ---------  -------
 us-west-2       12
+```
+
+Several statements run in order in each workspace, and like the SQL editor, only the last
+one's results are shown:
+
+```console
+$ bricks sql -s "use catalog main; use schema billing; select count(*) n from invoices" dev
+
+─── 👩‍💻 Development (dev) ───
+   n
+----
+1555
 ```

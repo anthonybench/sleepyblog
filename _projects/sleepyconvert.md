@@ -17,7 +17,7 @@ media: []
 
 ## Why it exists
 
-Converting a CSV to Parquet, a PNG to a JPEG, or a Markdown file to a PDF shouldn't mean
+Converting a CSV to Parquet, a PNG to a JPEG, or a Markdown file to an EPUB shouldn't mean
 looking up which library or website does it this week. `sleepyconvert` takes an input
 path and an output path, and the two file extensions decide the rest. No subcommands, no
 flags to memorize.
@@ -30,12 +30,18 @@ flags to memorize.
 | ------------- | --------------------------------------- |
 | **Data**      | `csv`, `parquet`, `json`, `pkl`, `xlsx` |
 | **Images**    | `png`, `jpg`, `jpeg`                    |
-| **Documents** | `html`, `pdf`, `md`                     |
+| **Documents** | `html`, `pdf`, `md`, `txt`, `epub`      |
 
 Any pair within a category works, in either direction.
 
+EPUBs come out e-reader ready: chapters split at the top-level headings, a table of contents,
+and local images embedded. PDFs come out with styled headings, lists, code blocks, tables,
+and page numbers.
+
 Beyond converting, `sleepyconvert about` prints the PyPI and GitHub links, and
-`sleepyconvert -v` prints the version.
+`sleepyconvert -v` prints the version. It also works as a Python library
+(`sleepyconvert.api`), which is how [SleepyDocs](/software/sleepy-docs) turns a whole
+folder of docs into EPUBs for Kobo.
 
 ## Quick start
 
@@ -51,4 +57,7 @@ Created /Users/dingus/work/sales.parquet
 
 $ convert notes.md notes.pdf
 Created /Users/dingus/docs/notes.pdf
+
+$ convert notes.md notes.epub
+Created /Users/dingus/docs/notes.epub
 ```
