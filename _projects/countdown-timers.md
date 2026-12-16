@@ -54,16 +54,22 @@ app. Its 1.1.0 release added the target date under each timer (turn it off with
 
 ```sh
 # grab the sample config, then run it
+mkdir countdown-timers && cd countdown-timers
 curl -o countdown_timers.yml \
   https://raw.githubusercontent.com/anthonybench/countdown-timers/main/countdown_timers.example.yml
 
 docker run -d --name countdown-timers -p 7070:80 \
-  -v "$(pwd)/countdown_timers.yml:/usr/share/nginx/html/countdown_timers.yml:ro" \
+  -v "$(pwd):/config:ro" \
   --restart unless-stopped \
   sleepyboy/countdown-timers:latest
 ```
 
 Open <http://localhost:7070>, edit `countdown_timers.yml`, and refresh.
+
+> Mount the folder, not the file. Many editors (vim, VS Code, `sed -i`) save by writing a
+> new file and renaming it over the old one, and a single-file mount keeps serving the old
+> copy after that. With the folder mounted at `/config`, every save shows up on refresh,
+> and only `countdown_timers.yml` is served from it.
 
 ```yaml
 title: Countdown Timers
