@@ -32,3 +32,7 @@ author_name: "Isaac Yep"
 author_bio: "Lifelong engineer, professional kid."
 author_image: "/dark/sleepyboy_technologist.png"
 keywords: ["blog", "software development", "land development", "building", "technology"]
+
+# current sleepy-events deployment; /events redirects here (not linked anywhere on the site).
+# set to the Amplify URL from `terraform apply`, or "" to show "No events planned".
+events_url: ""
