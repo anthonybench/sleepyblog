@@ -4,19 +4,20 @@
 
 ## How It Works
 
-`events_url` in `app/_lib/data.yml` controls it:
+`events_url_file` in `app/_lib/data.yml` names a public text file in the `sleepysoft-global-fileserver` bucket. On each visit to `/events`, `middleware.ts` reads it:
 
-| `events_url`          | `/events`                                              |
-| --------------------- | ------------------------------------------------------ |
-| a URL (`https://...`) | 307 redirect to that URL (set up in `next.config.ts`)  |
-| `""`                  | `app/events/page.tsx`: "No events planned" (`noindex`) |
+| file                                    | `/events`                       |
+| --------------------------------------- | ------------------------------- |
+| holds an `https://` URL that responds   | 307 redirect to that URL        |
+| missing, empty, invalid, or URL is down | "No events planned" (`noindex`) |
 
-The redirect is temporary (307) on purpose: the URL changes with every event, and browsers cache permanent redirects. A value that doesn't start with `http://` or `https://` fails the build.
+"Responds" means a `HEAD` request gets a status below 400, or 401 for a password-protected site. The result is cached for 60 seconds per server instance. The check runs in middleware, not the page, because the root `loading.tsx` streams pages and would turn a page-level redirect into a client-side one.
+
+Terraform (`aws-tf`, `projects/sleepyevents`) writes the file once the site's first build is live, and deletes it on `terraform destroy`. **Nothing in this repo changes per event.**
 
 ## Workflow
 
-1. Deploy sleepy-events from the terraform repo (`projects/sleepyevents`) and copy the `url` output.
-2. Set `events_url: "<url>"` in `app/_lib/data.yml` and push.
-3. After the event, `terraform destroy` sleepy-events, set `events_url: ""`, and push.
+1. `terraform apply` in `aws-tf/projects/sleepyevents`. `/events` redirects within about a minute of it finishing.
+2. After the event, `terraform destroy`. `/events` shows "No events planned" again.
 
-Redirects are read when the server starts, so restart `npm run dev` after changing `events_url` locally.
+`events_url_file` is inlined at build time (`next.config.ts`), so restart `npm run dev` after changing it locally.

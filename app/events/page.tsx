@@ -7,8 +7,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * /events placeholder. Not linked anywhere on the site. While `events_url` is set in
- * app/_lib/data.yml, next.config.ts redirects /events to it and this page is never shown.
+ * /events placeholder. Not linked anywhere on the site. While a sleepy-events site is live,
+ * middleware.ts redirects /events to it and this page is never shown.
  */
 export default function EventsPage(): JSX.Element {
     return (
