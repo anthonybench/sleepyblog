@@ -7,8 +7,8 @@ export const metadata: Metadata = {
 };
 
 /**
- * /events placeholder. Not linked anywhere on the site. While a sleepy-events site is live,
- * middleware.ts redirects /events to it and this page is never shown.
+ * /event placeholder. Not linked anywhere on the site. While a sleepy-events site is live,
+ * middleware.ts redirects /event to it and this page is never shown.
  */
 export default function EventsPage(): JSX.Element {
     return (

@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
 /**
- * /events: redirect to the live sleepy-events site, if there is one; otherwise fall through to
- * app/events/page.tsx ("No events planned"). Done here rather than in the page because the root
+ * /event: redirect to the live sleepy-events site, if there is one; otherwise fall through to
+ * app/event/page.tsx ("No events planned"). Done here rather than in the page because the root
  * loading.tsx streams pages, which would turn a page-level redirect() into a client-side one.
  *
  * The URL comes from the text file at `events_url_file` (data.yml, inlined as EVENTS_URL_FILE),
@@ -49,5 +49,5 @@ export async function middleware(): Promise<NextResponse> {
 }
 
 export const config = {
-    matcher: "/events",
+    matcher: "/event",
 };

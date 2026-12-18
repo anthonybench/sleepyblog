@@ -33,6 +33,6 @@ author_bio: "Lifelong engineer, professional kid."
 author_image: "/dark/sleepyboy_technologist.png"
 keywords: ["blog", "software development", "land development", "building", "technology"]
 
-# /events (not linked anywhere) redirects to the URL in this file while the site there is up, and
+# /event (not linked anywhere) redirects to the URL in this file while the site there is up, and
 # shows "No events planned" otherwise. aws-tf projects/sleepyevents writes and deletes the file.
 events_url_file: "https://sleepysoft-global-fileserver.s3.us-west-2.amazonaws.com/sleepyevents_url.txt"
