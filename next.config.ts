@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
 
 /**
  * `events_url_file` in app/_lib/data.yml: a public text file holding the current sleepy-events URL,
- * read by middleware.ts on each visit to /events. Inlined at build time as EVENTS_URL_FILE.
+ * read by middleware.ts on each visit to /event. Inlined at build time as EVENTS_URL_FILE.
  */
 function eventsUrlFile(): string {
     const data = yaml.load(

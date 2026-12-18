@@ -1,12 +1,12 @@
 # Events Route
 
-`/events` points at the current [sleepy-events](https://github.com/anthonybench/sleepy-events) deployment, a short-lived static site for a party we're hosting. Nothing on the site links to it; it's shared directly with guests.
+`/event` points at the current [sleepy-events](https://github.com/anthonybench/sleepy-events) deployment, a short-lived static site for a party we're hosting. Nothing on the site links to it; it's shared directly with guests.
 
 ## How It Works
 
-`events_url_file` in `app/_lib/data.yml` names a public text file in the `sleepysoft-global-fileserver` bucket. On each visit to `/events`, `middleware.ts` reads it:
+`events_url_file` in `app/_lib/data.yml` names a public text file in the `sleepysoft-global-fileserver` bucket. On each visit to `/event`, `middleware.ts` reads it:
 
-| file                                    | `/events`                       |
+| file                                    | `/event`                       |
 | --------------------------------------- | ------------------------------- |
 | holds an `https://` URL that responds   | 307 redirect to that URL        |
 | missing, empty, invalid, or URL is down | "No events planned" (`noindex`) |
@@ -17,7 +17,7 @@ Terraform (`aws-tf`, `projects/sleepyevents`) writes the file once the site's fi
 
 ## Workflow
 
-1. `terraform apply` in `aws-tf/projects/sleepyevents`. `/events` redirects within about a minute of it finishing.
-2. After the event, `terraform destroy`. `/events` shows "No events planned" again.
+1. `terraform apply` in `aws-tf/projects/sleepyevents`. `/event` redirects within about a minute of it finishing.
+2. After the event, `terraform destroy`. `/event` shows "No events planned" again.
 
 `events_url_file` is inlined at build time (`next.config.ts`), so restart `npm run dev` after changing it locally.
